@@ -1,0 +1,27 @@
+{%extends "base.html"%}
+{%import "bootstrap/wtf.html" as wtf%}
+{%block title%}Flasky - {{num_term}}-Term{%endblock%}
+{%block page_content%}
+<div class="page-header">
+	<h4 style="text-align: center;"><b>Find {{num_term}}-Term Primitive Polynomials On GF(p^m)</b></h4>
+</div>
+{{wtf.quick_form(form)}}
+{%if show == True%}
+<hr>
+<div>
+	<ul class="list-group">
+		<li class="list-group-item" style="background-color: black;color:darkturquoise; text-align: center;">{{num_term}}-Term Primitive Polynomial</li>
+		{%if num_term_primitive_polys_str%}
+			{%for primitive_poly_str in num_term_primitive_polys_str%}
+				<li class="list-group-item" style="text-align: center; border-color: black;">{{primitive_poly_str}}</li>
+			{%endfor%}
+		{%else%}
+			<li class="list-group-item" style="text-align: center; border-color: black;">None</li>
+		{%endif%}
+		</ul>
+		<li class="list-group-item" style="text-align: center; border-color: black;">
+			<a href="/num_term" style="color:black;">Clear</a>
+		</li>
+</div>
+{%endif%}
+{%endblock%}
